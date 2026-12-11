@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Chhota School | Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <a class="brand" href="#overview"><span class="logo" aria-hidden="true"></span><span>My Chhota School<small>Chakan campus</small></span></a>
+      <nav aria-label="Dashboard navigation">
+        <a href="#overview"><span aria-hidden="true">◈</span> Overview</a>
+        <a href="#enquiries"><span aria-hidden="true">▤</span> Enquiries</a>
+        <a href="#programs"><span aria-hidden="true">◫</span> Programs</a>
+        <a href="#content"><span aria-hidden="true">✎</span> Website Content</a>
+      </nav>
+      <div class="sidebar-bottom">
+        
+        <div class="profile"><span class="avatar" aria-hidden="true">MS</span><span><strong>School Admin</strong><small>Demo workspace</small></span></div>
+      </div>
+    </aside>
+    <button class="overlay" type="button" aria-label="Close navigation" hidden></button>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="menu-button secondary" aria-controls="sidebar" aria-expanded="false">Menu</button><span id="page-label">Overview</span><button class="button secondary quick-search" id="quick-search" type="button">Find an enquiry <kbd>Ctrl K</kbd></button></div>
+        <div class="topbar-right"><span class="campus-label">Chakan campus</span><button class="button secondary theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">◐</button><button class="button primary" type="button" data-add>Add enquiry</button></div>
+      </header>
+      <main id="main" class="main" tabindex="-1">
+        <section id="overview" data-view>
+          <div class="welcome">
+            <div><span class="welcome-label">Chakan campus</span><h1>Admissions Dashboard</h1><p>See where every parent enquiry stands.</p></div>
+            <a class="button white" href="#enquiries">View enquiries</a>
+          </div>
+          <div class="metrics" aria-label="Admission metrics">
+            <article class="metric"><span class="metric-mark violet" aria-hidden="true">▤</span><p>Total enquiries</p><strong id="metric-total">0</strong><small>All enquiries</small></article>
+            <article class="metric"><span class="metric-mark gold" aria-hidden="true">◷</span><p>Follow-up needed</p><strong id="metric-follow">0</strong><small>New and contacted</small></article>
+            <article class="metric"><span class="metric-mark blue" aria-hidden="true">▦</span><p>Visits scheduled</p><strong id="metric-visits">0</strong><small>Enquiries at visit stage</small></article>
+            <article class="metric"><span class="metric-mark green" aria-hidden="true">✓</span><p>Admitted</p><strong id="metric-admitted">0</strong><small>Confirmed admissions</small></article>
+          </div>
+          <nav class="shortcut-grid" aria-label="Quick actions">
+<a class="shortcut" href="#enquiries"><span class="metric-mark violet" aria-hidden="true">▤</span><strong>Enquiry inbox</strong><small>Review and follow up</small></a>
+<a class="shortcut" href="#programs"><span class="metric-mark green" aria-hidden="true">◫</span><strong>Programs</strong><small>Track parent interest</small></a>
+<a class="shortcut" href="#content"><span class="metric-mark blue" aria-hidden="true">✎</span><strong>Website Content</strong><small>Draft announcements</small></a>
+<button class="shortcut" type="button" data-add><span class="metric-mark gold" aria-hidden="true">+</span><strong>New enquiry</strong><small>Add a parent enquiry</small></button>
+</nav>
+<div class="analytics overview-charts">
+  <article class="panel trend-panel">
+    <div class="panel-title"><div><h2>Enquiry activity</h2><p>New enquiries in the last 14 days</p></div></div>
+    <canvas id="trend-chart" height="172" aria-describedby="trend-summary" aria-label="Enquiries received by day" role="img"></canvas>
+    <p id="trend-summary" class="sr-only"></p>
+    <div id="trend-labels" class="trend-labels" aria-hidden="true"></div>
+  </article>
+
+            <article class="panel">
+              <div class="panel-title"><div><h2>Enquiries by program</h2><p>See which programs parents are asking about.</p></div></div>
+              <div id="program-chart" class="program-chart"></div>
+            </article>
+            
+          </div>
+          <div class="analytics overview-bottom"><article class="panel table-panel">
+            <div class="panel-title overview-table-title"><div><h2>Recent enquiries</h2><p>Latest parent enquiries for this campus</p></div><a class="button secondary" href="#enquiries">View all</a></div>
+            <div class="table-scroll"><table><thead><tr><th scope="col">Parent / guardian</th><th scope="col">Program</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="recent-rows"></tbody></table></div>
+          </article>
+          <article class="panel pipeline-panel"><div class="panel-title"><div><h2>Admissions pipeline</h2><p>Enquiries at each stage</p></div></div><div id="pipeline" class="pipeline"></div></article>
+          </div>
+        </section>
+        <section id="enquiries" data-view hidden>
+          <div class="page-heading"><div><h1>Enquiries</h1><p>Find a parent’s enquiry and update its admission status.</p></div><button type="button" class="button secondary" id="export">Export CSV</button></div>
+          <article class="panel table-panel">
+            <div class="filters"><label class="search-label">Search enquiries<input id="search" type="search" placeholder="Name, phone or program"></label><label>Admission status<select id="filter"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Visit scheduled</option><option>Admitted</option></select></label></div>
+            <p id="result-count" class="result-count" aria-live="polite"></p>
+            <div class="table-scroll"><table><thead><tr><th scope="col">Parent / guardian</th><th scope="col">Program</th><th scope="col">Received</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="enquiry-rows"></tbody></table></div>
+          </article>
+        </section>
+        <section id="programs" data-view hidden>
+          <div class="page-heading"><div><h1>Programs</h1><p>Review parent interest across preschool programs and Day Care.</p></div></div>
+          <div class="program-cards" id="program-cards"></div>
+        </section>
+        <section id="content" data-view hidden>
+          <div class="page-heading"><div><h1>Website Content</h1><p>Draft a website announcement and preview the banner.</p></div></div>
+          <div class="content-grid">
+            <form id="announcement-form" class="panel">
+              <h2>Announcement draft</h2><p class="muted">This demo saves drafts in this browser.</p>
+              <label>Announcement message<textarea name="announcement" rows="4" maxlength="140" required></textarea></label>
+              <button type="submit" class="button primary">Save draft</button>
+            </form>
+            <div class="panel"><h2>Announcement preview</h2><div class="announcement-preview"><span aria-hidden="true">✿</span><span id="preview-text"></span></div></div>
+          </div>
+        </section>
+        <footer class="dashboard-footer">My Chhota School · Sample data for client demonstration</footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="enquiry-dialog" aria-labelledby="dialog-title">
+    <form id="enquiry-form">
+      <div class="panel-title"><h2 id="dialog-title">Add enquiry</h2><button class="button secondary" id="close-dialog" type="button">Close</button></div>
+      <label>Parent or guardian name<input name="parent" autocomplete="off" maxlength="80" required></label>
+      <label>Contact number <small>(optional)</small><input name="phone" type="tel" autocomplete="off" maxlength="22" placeholder="Demo contact number"></label>
+      <div class="form-grid"><label>Program<select name="program" required></select></label><label>Status<select name="status" required></select></label></div>
+      <label>Follow-up notes <small>(optional)</small><textarea name="notes" rows="3" maxlength="400" placeholder="Add a note about the visit or follow-up"></textarea></label>
+      <button class="button primary" type="submit">Save enquiry</button>
+    </form>
+  </dialog>
+  <p id="toast" class="toast" role="status" hidden></p>
+</body>
+</html>
